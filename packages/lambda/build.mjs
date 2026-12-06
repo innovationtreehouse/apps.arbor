@@ -10,7 +10,7 @@ await build({
   entryPoints: ["dist/index.js"],
   bundle: true,
   platform: "node",
-  target: "node22",
+  target: "node24",
   outfile: "dist/index.bundle.js",
   external: ["@aws-sdk/*"],
   define: {
