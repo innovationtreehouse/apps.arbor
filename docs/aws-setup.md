@@ -786,9 +786,10 @@ test -d packages/lambda/dist || { echo "packages/lambda/dist not found"; exit 1;
 aws s3 cp packages/lambda/lambda.zip \
   "s3://${ARTIFACT_BUCKET}/arbor-webhook/initial.zip"
 
+# Existing functions: aws lambda update-function-configuration --function-name "arbor-webhook-${E}" --runtime nodejs24.x
 LAMBDA_ARN=$(aws lambda create-function \
   --function-name "arbor-webhook-${E}" \
-  --runtime nodejs22.x \
+  --runtime nodejs24.x \
   --architectures arm64 \
   --role "arn:aws:iam::${AWS_ACCOUNT_ID}:role/arbor-lambda-role-${E}" \
   --handler index.handler \
